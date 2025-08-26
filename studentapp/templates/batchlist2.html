@@ -1,0 +1,40 @@
+{% extends 'masterpage.html' %}
+{% load static %}
+
+{% block slider %}
+{% endblock %}
+
+    {% block menu %}
+<ul>
+        <li><a href="/studenthome/" class="current">Home</a></li>
+        <li><a href="/studenthome/courselist2/"> Course List</a></li>
+        <li><a href="/studenthome/batchlist2/">Batch List</a></li>
+        <li><a href="/studenthome/updateprofile/">Update Profile</a></li>
+        <li><a href="/studenthome/studentlogout/">Logout</a></li>
+    </ul>
+    {% endblock %}
+        {% block content %}
+        <div id="tooplate_main">
+                    <div class="con_tit_01">Batch List</div>
+                    <table border="1" align="center">
+                        <tr>
+                            <th>batch id</th>
+                            <th> batch title </th>
+                            <th> batch lime </th>
+                            <th> start date </th>
+                            <th> faculty name</th>
+                            <th> Option </th>
+                        </tr>
+                        {% for i in result %}
+                        <tr>
+                            <td>{{ i.batchid }}</td>
+                            <td> {{ i.batchtitle }} </td>
+                            <td> {{ i.batchtime }}</td>
+                            <td> {{ i.startdate }}</td>
+                            <td> {{ i.facultyname }}</td>
+                            <td><a href="/studenthome/admision/?batchid={{ i.batchid }}">select batch</a></td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+        {% endblock %}

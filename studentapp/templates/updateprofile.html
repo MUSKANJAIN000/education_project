@@ -1,0 +1,55 @@
+{% extends 'masterpage.html' %}
+{% load static %}
+
+{% block slider %}
+{% endblock %}
+
+    {% block menu %}
+   <ul>
+        <li><a href="/studenthome/" class="current">Home</a></li>
+        <li><a href="/studenthome/courselist2/"> Course List</a></li>
+        <li><a href="/studenthome/batchlist2/">Batch List</a></li>
+        <li><a href="/studenthome/updateprofile/">Update Profile</a></li>
+        <li><a href="/studenthome/studentlogout/">Logout</a></li>
+    </ul>
+    {% endblock %}
+
+        {% block content %}
+        <div id="tooplate_main">
+                    <div class="con_tit_01">Update Profile</div>
+                    {% for x in res %}
+                 <form method="post">
+                {% csrf_token %}
+                <label>Name</label>
+                        <input type="text" name="name" value="{{ x.name}}" required>
+                    <label>gender</label>
+                        <input type="radio" name="gender" value="male" 
+                        {% if x.gender == "male" %}checked{% endif %}> Male
+
+                        <input type="radio" name="gender" value="female" 
+                        {% if x.gender == "female" %}checked{% endif %}> Female
+                    <label>Mobile no.</label>
+                    <input type="text" name="mobile" value="{{ x.mobile}}" required>
+                    <label>Address</label>
+                    <input type="text" name="address" value="{{ x.address}}">
+                    <label>City</label>
+                    <select name="city">
+                        <option value="select-city" {% if x.city == "select-city" %}selected{% endif %}>select-city</option>
+                        <option value="indore" {% if x.city == "indore" %}selected{% endif %}>indore</option>
+                        <option value="bhopal" {% if x.city == "bhopal" %}selected{% endif %}>bhopal</option>
+                        <option value="ujjain" {% if x.city == "ujjain" %}selected{% endif %}>ujjain</option>
+                    </select>
+                    <label>email id</label>
+                    <input type="email" name="emailid" value="{{ x.emailid}}" readonly>
+                    <label>Password</label>
+                    <input type="password" name="pwd" value="{{ x.pwd }}" required>
+                    <button>Update Profile</button>
+                </table>
+            </form>
+            {% endfor %}
+
+
+        </div> <!-- end of main -->
+        {% endblock %}
+
+        

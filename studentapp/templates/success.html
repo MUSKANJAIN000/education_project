@@ -1,0 +1,29 @@
+{% extends 'masterpage.html' %}
+{% load static %}
+
+{% block slider %}
+{% endblock %}
+
+    {% block menu %}
+  <ul>
+        <li><a href="/studenthome/" class="current">Home</a></li>
+        <li><a href="/studenthome/courselist2/"> Course List</a></li>
+        <li><a href="/studenthome/batchlist2/">Batch List</a></li>
+        <li><a href="/studenthome/updateprofile/">Update Profile</a></li>
+        <li><a href="/studenthome/studentlogout/">Logout</a></li>
+    </ul>
+    {% endblock %}
+        {% block content %}
+        <div id="tooplate_main">
+                    <div class="con_tit_01">
+                       <h1>
+                           Addmission Successfully
+                       </h1> 
+                        <br>
+                        <a href="/studenthome/batchlist2/">back</a>
+                    </div>
+                 
+                </div>
+        {% endblock %}
+
+        

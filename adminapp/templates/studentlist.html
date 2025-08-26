@@ -1,0 +1,44 @@
+{% extends 'masterpage.html' %}
+{% load static %}
+
+{% block slider %}
+{% endblock %}
+    {% block menu %}
+     <ul>
+        <li><a href="/adminhome/" class="current">Home</a></li>
+        <li><a href="/adminhome/courseentry/">Add Courses</a></li>
+        <li><a href="/adminhome/courselist/"> Course List</a></li>
+        <li><a href="/adminhome/batchentry/">Add Batches</a></li>
+        <li><a href="/adminhome/studentlist/">Student List</a></li>
+        <li><a href="/adminhome/adminlogout/">Logout</a></li>
+    </ul>
+    {% endblock %}
+        {% block content %}
+        <div id="tooplate_main">
+                    <div class="con_tit_01">student list </div>
+                    <table border="1">
+                        <tr>
+                        <th>s. no.</th>
+                        <th> name </th>
+                        <th> gender </th>
+                        <th> mobile no </th>
+                        <th> address </th>
+                        <th> city </th>
+                        <th> email id </th>
+                        </tr>
+                        {% for x in result %}
+                        <tr>
+                            <td> {{ x.sno }}</td>
+                            <td> {{ x.name }}</td>
+                            <td> {{ x.gender }}</td>
+                            <td> {{ x.mobile }}</td>
+                            <td> {{ x.address }}</td>
+                            <td> {{ x.city }}</td>
+                            <td> {{ x.emailid }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+        {% endblock %}
+
+        

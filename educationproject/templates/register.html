@@ -1,0 +1,45 @@
+{% extends 'masterpage.html' %}
+{% load static %}
+{% block slider %}
+{% endblock %}
+        {% block content %}
+        <div id="tooplate_main">
+                    <div class="con_tit_01">Registration Form</div>
+                <form method="post">
+                {% csrf_token %}
+                    <label>Full Name</label>
+                    <input type="text" name="name" required placeholder="enter name">
+                    <label>gender</label>
+                        <input type="radio" name="gender" value="male" required>male
+                        <input type="radio" name="gender" value="female" required>female
+        
+                    <label>Mobile no.</label>
+                    <input type="text" name="mobile" required placeholder="enter number">
+                    
+                    <label>Address</label>
+                    <textarea name="address" placeholder="enter address"> </textarea>
+            
+                    <label>City</label>
+                    <select name="city">
+                            <option value="0">Select city</option>
+                            <option value="indore">Indore</option>
+                            <option value="bhopal">Bhopal</option>
+                            <option value="dewas">dewas</option>
+                        </select>
+    
+                    <label>email id</label>
+                    <input type="email" name="emailid" required placeholder="enter your email address">
+            
+                    <label>Password</label>
+                    <input type="password" name="pwd" required placeholder="0000000000">
+    <button>Submit</button>
+            </form>
+               </div>
+      
+        {% endblock %}
+</body>
+</html>
+
+
+
+

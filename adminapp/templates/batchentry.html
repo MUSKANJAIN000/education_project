@@ -1,0 +1,41 @@
+{% extends 'masterpage.html' %} 
+{% load static %} 
+{% block slider %}
+ {% endblock %} 
+ {% block menu %}
+<ul>
+  <li><a href="/adminhome/" class="current">Home</a></li>
+  <li><a href="/adminhome/courseentry/">Add Courses</a></li>
+  <li><a href="/adminhome/courselist/"> Course List</a></li>
+  <li><a href="/adminhome/batchentry/">Add Batches</a></li>
+  <li><a href="/adminhome/studentlist/">Student List</a></li>
+  <li><a href="/adminhome/adminlogout/">Logout</a></li>
+</ul>
+{% endblock %} 
+{% block content %}
+<div id="tooplate_main">
+  <div class="col_w900 col_w900_last">
+    <font color="red">{{ msg }}</font>
+    <div class="con_tit_01">batch entry from</div>
+    <form method="post">
+      {% csrf_token %}
+      <label>batch title</label>
+      <input type="text" name="batchtitle" required placeholder="enter batch title" />
+      <label>batch time</label>
+      <input type="text" name="batchtime" required placeholder="enter batch time" />
+      <label>start date</label>
+      <input type="date" name="startdate" required placeholder="start date" />
+      <label>Faculty Name</label>
+      <input type="text" name="facultyname" required placeholder="enter faculty name"/>
+      <button>save</button>
+    </form>
+    <br />
+    {% for message in messages %}
+    <p style="color: red">{{ message }}</p>
+    {% endfor %}
+    <button>
+      <a href="/adminhome/batchlist1/">Admision Status List</a>
+    </button>
+  </div>
+</div>
+{% endblock %}

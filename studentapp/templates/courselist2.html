@@ -1,0 +1,41 @@
+{% extends 'masterpage.html' %}
+{% load static %}
+
+{% block slider %}
+{% endblock %}
+
+    {% block menu %}
+<ul>
+        <li><a href="/studenthome/" class="current">Home</a></li>
+        <li><a href="/studenthome/courselist2/"> Course List</a></li>
+        <li><a href="/studenthome/batchlist2/">Batch List</a></li>
+        <li><a href="/studenthome/updateprofile/">Update Profile</a></li>
+        <li><a href="/studenthome/studentlogout/">Logout</a></li>
+    </ul>
+    {% endblock %}
+        {% block content %}
+        <div id="tooplate_main">
+                    <div class="con_tit_01">Course List</div>
+                 <table border="1" align="center">
+                     <tr>
+                         <th>course id</th>
+                         <th> course name </th>
+                         <th> duration </th>
+                         <th> fees </th>
+                         <th> course details</th>
+                        </tr>
+                        {% for i in result %}
+                        <tr>
+                        <td>{{ i.courseid }}</td>
+                        <td>{{ i.coursename}}</td>
+                        <td> {{ i.duration }}</td>
+                        <td> {{ i.fees }}</td>
+                        <td> {{ i.coursedetails }}</td>
+                        
+                    </tr>
+                    {% endfor %}
+                 </table>
+                </div>
+        {% endblock %}
+
+        

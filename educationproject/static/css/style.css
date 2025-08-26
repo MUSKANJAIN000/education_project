@@ -1,0 +1,55 @@
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 20px 0;
+	border: 2px solid black;
+}
+td,th{
+	text-align: center;
+	border: 2px solid black;
+	padding: 10px;
+}
+.con_tit_01{
+    text-align: center;
+}
+form{
+    font-weight: bold;
+    justify-self: center;
+    width: 300px;
+    border: 2px solid black;
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+label{
+    display: block;
+    text-align: center;
+}
+input,textarea{
+    padding: 2px 10px;
+    border: 2px solid black;
+    border-radius: 10px;
+    margin: 5px 30px;
+}
+
+select{
+    width: 70%;
+    padding: 5px 10px;
+    border: 2px solid black;
+    margin: 5px 30px;
+}
+button{
+    display: block;
+    justify-self: center;
+    margin-top: 20px;
+    width: 65%;
+    border-radius: 10px;
+    background: transparent;
+    padding: 5px 10px;
+}
+.file{
+    
+    width: 75%;
+}
+img{
+    justify-self:center;
+}

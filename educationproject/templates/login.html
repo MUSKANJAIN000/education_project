@@ -1,0 +1,21 @@
+{% extends 'masterpage.html' %}
+{% load static %}
+{% block slider %}
+{% endblock %}
+        {% block content %}
+        <div id="tooplate_main">
+                    <div class="con_tit_01">Login Form</div>
+                        <form method="post">
+                            {% csrf_token %}  
+                                    <label>Email id</label>
+                                    <input type="email" name="emailid" required placeholder="enter your email ">
+                                
+                                    <label>Password</label>
+                                    <input type="password" name="pwd" required placeholder="enter password">
+                                <button>Login</button>
+                        </form>
+        </div>
+        {% endblock %}
+    </div> 
+</body>
+</html>

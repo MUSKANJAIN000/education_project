@@ -1,0 +1,40 @@
+{% extends 'masterpage.html' %}
+{% load static %}
+
+{% block slider %}
+{% endblock %}
+    {% block menu %}
+     <ul>
+        <li><a href="/adminhome/" class="current">Home</a></li>
+        <li><a href="/adminhome/courseentry/">Add Courses</a></li>
+        <li><a href="/adminhome/courselist/"> Course List</a></li>
+        <li><a href="/adminhome/batchentry/">Add Batches</a></li>
+        <li><a href="/adminhome/studentlist/">Student List</a></li>
+        <li><a href="/adminhome/adminlogout/">Logout</a></li>
+    </ul>
+    {% endblock %}
+        {% block content %}
+        <div id="tooplate_main">
+                  
+                <div class="con_tit_01">Course Updation Form</div>
+                {% for x in res %}
+                <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                        <label>course id</label>
+                        <input type="text" name="courseid" value="{{ x.courseid }}" readonly>
+                        <!-- readonly- data display hota ha but change nahi hota -->
+                <label>Course Name</label>
+                    <input type="text" name="coursename" value="{{ x.coursename }}" readonly>
+                <label>Duration</label>
+                <input type="text" name="duration" value="{{ x.duration }}" required>                                
+                    <label>Fees</label>
+                        <input type="text" name="fees" value="{{ x.fees }}" required>
+                    <label>Course Details</label>
+                        <textarea name="coursedetails">{{ x.coursedetails }}</textarea>
+                    <button>Save</button>
+                </form> 
+                {% endfor %}
+                </div>
+        {% endblock %}
+
+        

@@ -1,0 +1,42 @@
+{% extends 'masterpage.html' %} 
+{% load static %} 
+{% block slider %} 
+{% endblock %} 
+{% block menu %}
+<ul>
+  <li><a href="/studenthome/" class="current">Home</a></li>
+  <li><a href="/studenthome/courselist2/"> Course List</a></li>
+  <li><a href="/studenthome/batchlist2/">Batch List</a></li>
+  <li><a href="/studenthome/updateprofile/">Update Profile</a></li>
+  <li><a href="/studenthome/studentlogout/">Logout</a></li>
+</ul>
+{% endblock %}
+ {% block content %}
+<div id="tooplate_main">
+  <div class="con_tit_01">Addmission Form</div>
+  {% for x in res %}
+   <form method="post">
+    {% csrf_token %}
+        <label>Batch ID</label>
+          <input type="text" value="{{ x.batchid }}" name="batchid" readonly />
+        <label>Batch Title</label>
+        <input type="text" value="{{ x.batchtitle}}" name="batchtitle"/>
+        <label>start date</label>
+        <input type="text" value="{{ x.startdate }}" name="startdate" readonly />
+        <label>batch time</label>
+          <input type="text" value="{{ x.batchtime }}" name="batchtime" readonly />
+        <label>facultyname</label>
+        <input type="text" value="{{ x.facultyname }}" name="facultyname" readonly />
+
+        <label>Admission Date</label>
+    <input type="date" name="admisiondate" required />
+
+    
+        <button>Submit</button>
+  </form> 
+  {% endfor %}
+   {% for message in messages %}
+    <p style="color:red;">{{ message }}</p>
+  {% endfor %}
+</div>
+{% endblock %}

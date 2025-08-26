@@ -1,0 +1,42 @@
+{% extends 'masterpage.html' %}
+{% load static %}
+
+{% block slider %}
+{% endblock %}
+    {% block menu %}
+    <ul>
+        <li><a href="/adminhome/" class="current">Home</a></li>
+        <li><a href="/adminhome/courseentry/">Add Courses</a></li>
+        <li><a href="/adminhome/courselist/"> Course List</a></li>
+        <li><a href="/adminhome/batchentry/">Add Batches</a></li>
+        <li><a href="/adminhome/studentlist/">Student List</a></li>
+        <li><a href="/adminhome/adminlogout/">Logout</a></li>
+    </ul>
+    {% endblock %}
+        {% block content %}
+        <div id="tooplate_main">
+              
+            <font color="red">{{ msg }}</font>                    
+            <div class="con_tit_01">Course Entry Form</div>
+            <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label>Course Name</label>
+                <input type="text" name="coursename" required placeholder="enter course name">
+            <label>Duration</label>
+            <input type="text" name="duration" required placeholder="enter duration">                                
+            
+                <label>Fees</label>
+                    <input type="text" name="fees" required placeholder="enter your fees">
+                <label>Course Details</label>
+                    <textarea name="coursedetails" placeholder="enter course details"></textarea>
+                <label>Course Icon</label>
+                    <input type="file" name="courseicon" class="file">
+                <button>save</button>
+            
+            </form> 
+            </div>
+
+        
+        {% endblock %}
+
+        

@@ -1,0 +1,44 @@
+{% extends 'masterpage.html' %}
+{% load static %}
+
+{% block slider %}
+{% endblock %}
+    {% block menu %}
+     <ul>
+        <li><a href="/adminhome/" class="current">Home</a></li>
+        <li><a href="/adminhome/courseentry/">Add Courses</a></li>
+        <li><a href="/adminhome/courselist/"> Course List</a></li>
+        <li><a href="/adminhome/batchentry/">Add Batches</a></li>
+        <li><a href="/adminhome/studentlist/">Student List</a></li>
+        <li><a href="/adminhome/adminlogout/">Logout</a></li>
+    </ul>
+    {% endblock %}
+        {% block content %}
+        <div id="tooplate_main">
+                    <div class="con_tit_01">Upcoming batch list</div>
+                    <table border="1">
+                        <tr>
+                            <th>batch id</th>
+                            <th>batchtitle name</th>
+                            <th>start date</th>
+                            <th>batch time</th>
+                            <th>faculty name</th>
+                            <!-- <th>option</th> -->
+                        </tr>
+                        {% for x in res %}
+                        <tr>
+                            <td>{{ x.batchid }}</td>
+                            <td>{{ x.batchtitle }}</td>
+                            <td>{{ x.startdate }}</td>
+                            <td>{{ x.batchtime }}</td>
+                            <td>{{ x.facultyname }}</td>
+                            <!-- <td><a href="/adminhome/admisionupdate/?batchid={{ x.batchid }}">edit</a></td> -->
+                        </tr>
+                        {% endfor %}
+                    </table>
+                <a href="/adminhome/batchentry/">add new batch</a> 
+                </div>
+        </div> <!-- end of main -->
+        {% endblock %}
+
+        
